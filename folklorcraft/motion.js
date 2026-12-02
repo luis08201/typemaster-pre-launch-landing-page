@@ -5,11 +5,54 @@
   if (!gsap) return;
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', context => {
-    gsap.timeline({ defaults: { duration: 0.65, ease: 'power2.out', clearProps: 'opacity,transform' } })
-      .from('.hero-copy h1, .intro, .hero-actions', { opacity: 0.65, y: 16, stagger: 0.08 })
-      .from('.hero-photo', { opacity: 0.65, y: 20 }, 0.12);
+    const skeleton = document.querySelector('.hero-skeleton');
+    const heroImage = document.querySelector('.hero-photo');
+    const media = heroImage.parentElement;
+    const copy = document.querySelector('.hero-copy');
+    const text = copy.querySelectorAll('h1, .intro, .hero-actions');
+    const bars = skeleton.children;
 
-    if (!('IntersectionObserver' in window)) return;
+    skeleton.hidden = false;
+    media.classList.add('is-loading');
+    gsap.set([...text, heroImage], { opacity: 0 });
+
+    let settled = false;
+    const pending = window.setTimeout(() => context.revealHero(), 1200);
+    function cleanup() {
+      clearTimeout(pending);
+      skeleton.hidden = true;
+      media.classList.remove('is-loading');
+      copy.removeEventListener('focusin', revealOnFocus);
+    }
+    context.add('revealHero', instant => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(pending);
+      if (instant) {
+        gsap.set([...text, heroImage], { clearProps: 'opacity,transform' });
+        cleanup();
+        return;
+      }
+
+      gsap.timeline({ onComplete: cleanup, defaults: { ease: 'power2.out' } })
+        .to(bars, { opacity: 0, scaleX: 0.94, duration: 0.22, stagger: 0.035 })
+        .to(text, { opacity: 1, duration: 0.3, stagger: 0.06, clearProps: 'opacity' }, 0.12)
+        .to(heroImage, { opacity: 1, duration: 0.42, clearProps: 'opacity' }, 0.06);
+    });
+
+    const revealOnFocus = () => context.revealHero(true);
+    copy.addEventListener('focusin', revealOnFocus, { once: true });
+
+    const ready = typeof heroImage.decode === 'function'
+      ? heroImage.decode()
+      : heroImage.complete
+        ? Promise.resolve()
+        : new Promise(resolve => {
+          heroImage.addEventListener('load', resolve, { once: true });
+          heroImage.addEventListener('error', resolve, { once: true });
+        });
+    ready.then(() => context.revealHero(), () => context.revealHero());
+    if (!('IntersectionObserver' in window)) return () => { settled = true; cleanup(); };
 
     context.add('reveal', section => {
       const items = section.matches('.benefits-grid') ? section.children : section;
@@ -32,7 +75,11 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.product, .benefits-grid').forEach(section => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      settled = true;
+      cleanup();
+      observer.disconnect();
+    };
   });
 })();
 
