@@ -86,4 +86,26 @@ button.order { min-height: 56px; padding: 12px 24px; border: 0; text-transform: 
 button.order-primary:not(:disabled) { color: white; }
 button.order-primary:hover:not(:disabled) { color: var(--ink); }
 button.order-secondary:not(:disabled) { background: var(--surface-soft); }
-button.order-secondary:hov
+button.order-secondary:hover:not(:disabled) { background: var(--ink); color: white; }
+.demo h2 { text-transform: none; }
+@media (min-width: 700px) {
+  .site-header { padding-block: 40px 80px; }
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+  .gallery { gap: 30px; }
+  .product-copy { display: grid; grid-template-columns: 255px minmax(0, 1fr); gap: 30px; align-items: center; }
+  .product-copy p { margin: 0; }
+  .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .hero, .product { position: relative; }
+  .hero::after, .product::before { content: ""; position: absolute; width: clamp(0px, (100vw - 1110px) / 2 - 45px, 255px); height: 240px; border-radius: var(--radius); background: var(--surface-soft); pointer-events: none; }
+  .hero::after { left: calc(100% + 30px); top: 0; }
+  .product::before { right: calc(100% + 30px); bottom: 0; }
+  body { overflow-x: clip; }
+  .intro { margin-block: 24px 36px; }
+  .product { grid-template-columns: minmax(0, 730px) minmax(0, 255px); justify-content: space-between; align-items: center; gap: 48px; margin-top: 40px; }
+  .product-copy { display: block; }
+  .product-copy p { margin-top: 24px; }
+  .benefits { margin-top: 120px; }
+  .benefits-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
