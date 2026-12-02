@@ -109,3 +109,24 @@ button.order-secondary:hover:not(:disabled) { background: var(--ink); color: whi
   .benefits { margin-top: 120px; }
   .benefits-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Preserve each button's footprint while the pointer-driven fill moves inside it. */
+button { position: relative; isolation: isolate; overflow: hidden; }
+.button-label { position: relative; }
+.hover-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+}
+button.hover-ready:not(:disabled):hover { background: var(--accent); color: white; }
+button.order-secondary.hover-ready:not(:disabled):hover { background: var(--surface-soft); }
+@media (prefers-reduced-motion: reduce) {
+  button:hover:not(:disabled) { background: var(--ink); color: white; }
+  button.order-primary:hover:not(:disabled) { color: white; }
+}
