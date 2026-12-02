@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Conoce el teclado Typemaster y prueba su registro de lanzamiento en esta demostración local.">
+  <title>Typemaster Keyboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <p class="brand" aria-label="Typemaster">TM</p><button class="order order-secondary" id="header-order" type="button" disabled>Pre-order now</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Typemaster<br>keyboard</h1>
+        <p class="intro">Improve your productivity and gaming without breaking the bank. Upgrade to a high quality mechanical typing experience.</p>
+        <div class="hero-actions"><button class="order order-primary" type="button" id="open-demo" aria-controls="demo" aria-expanded="false" disabled>Pre-order now</button><span>Release on 5/27</span></div>
+        <noscript><p class="noscript">El registro de demostración requiere JavaScript.</p></noscript>
+
+        <section lang="es" class="demo" id="demo" aria-labelledby="demo-title" hidden>
+          <h2 id="demo-title">Registro de demostración</h2>
+          <p class="help" id="demo-note">Demostración local: no se enviará ni se guardará tu correo</p>
+          <form id="demo-form" novalidate autocomplete="off">
+            <fieldset id="demo-controls" disabled>
+              <div class="field">
+                <label for="demo-email">Correo electrónico</label>
+                <input id="demo-email" type="email" required aria-describedby="demo-note" autocomplete="off" spellcheck="false">
+                <p class="feedback error" id="demo-error"></p>
+                <p class="sr-only" id="demo-announcement" aria-live="polite" aria-atomic="true"></p>
+              </div>
+              <button type="submit" id="demo-submit">Probar registro</button>
+            </fieldset>
+          </form>
+          <p class="feedback success" id="demo-status" role="status"></p>
+        </section>
+      </div>
+      <img class="photo hero-photo" src="../assets/desktop/image-keyboard.jpg" width="2089" height="1175" alt="Black Typemaster keyboard with an orange escape key">
+    </section>
+
+    <section class="product" aria-labelledby="product-title">
+      <div class="gallery">
+        <div class="photo-tint"><img class="photo photo-detail" src="../assets/desktop/image-phone-and-keyboard.jpg" width="919" height="1442" alt="Mechanical keyboard and wrist rest" decoding="async"></div>
+        <img class="photo" src="../assets/desktop/image-glass-and-keyboard.jpg" width="1567" height="1175" alt="Keyboard beside a laptop on a desk" decoding="async">
+      </div>
+      <div class="product-copy">
+        <h2 id="product-title">Mechanical wireless keyboard</h2>
+        <p>The Typemaster keyboard boasts top-notch build and practical design. It offers a wide variety of switches and keycaps, along with reliable wireless connectivity.</p>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Keyboard features">
+      <div class="benefits-grid">
+        <article><span class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2" fill="currentColor" stroke="none"/><path d="M8 21h8m-4-4v4"/></svg></span><h2>Highly<br>compatible</h2><p>Easy to use and works well with all major computer brands, gaming consoles and mobile devices. Plug &amp; play, no installation or driver needed.</p></article>
+        <article><span class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 6 12 12-6 4V2l6 4L6 18"/></svg></span><h2>Wireless<br>with Bluetooth</h2><p>Powerful 2.4G RF technology allows you to connect the cordless keyboard from up to 30ft away. Simply plug the unifying receiver into your computer.</p></article>
+        <article><span class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 9v6M8 9v6m5-6v6"/></svg></span><h2>High capacity<br>battery</h2><p>Equipped with a long-lasting built-in battery, you’ll never have to spend a dime on replaceable ones. Enjoy 40 hours of usage time between charges.</p></article>
+        <article><span class="feature-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></svg></span><h2>RGB backlit<br>modes</h2><p>Choose from 4 backlight brightness levels and adjustable breathing speed. Each key glows intensely in the dark and helps you type in low light conditions.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Typemaster 2021 | All Rights Reserved</footer>
+</body>
+</html>
